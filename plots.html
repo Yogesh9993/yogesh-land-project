@@ -1,0 +1,84 @@
+<script>
+    // Check if user is logged in
+    if(sessionStorage.getItem("loggedIn") !== "true"){
+        alert("Please login first!");
+        window.location.href = "login.html";
+    }
+</script>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Available Plots - Green Valley Estates</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin:0; background:#f6fff6; }
+        header { background:#006400; color:white; padding:15px; text-align:center; font-size:22px; font-weight:bold; }
+        .container { padding:20px; }
+        .card {
+            background:white; border-radius:10px; padding:20px; box-shadow:0 4px 10px rgba(0,0,0,0.1);
+            margin-bottom:20px; border-left:6px solid #008000;
+        }
+        .status { font-weight:bold; }
+        .available { color:green; }
+        .sold { color:red; }
+        .btn {
+            display:inline-block; padding:10px 15px; color:white; background:#008000; 
+            text-decoration:none; border-radius:6px; margin-top:8px; font-weight:bold;
+        }
+        .btn:hover { opacity:0.8; }
+        nav { background:white; padding:10px; text-align:center; box-shadow:0 2px 6px rgba(0,0,0,0.1); }
+        nav a { margin:0 10px; font-weight:bold; color:#006400; text-decoration:none; }
+    </style>
+</head>
+<script>
+    // Check if user is logged in
+    if(sessionStorage.getItem("loggedIn") !== "true"){
+        alert("Please login first!");
+        window.location.href = "login.html";
+    }
+</script>
+<body>
+
+<header>Available Plots — Green Valley Estates</header>
+
+<nav>
+    <a href="index.html">Home</a>
+    <a href="plots.html">Plots</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="book.html">Book Now</a>
+</nav>
+
+<div class="container">
+
+    <div class="card">
+        <h2>Plot No: 101</h2>
+        <p><strong>Size:</strong> 1500 sq.ft</p>
+        <p><strong>Facing:</strong> East</p>
+        <p><strong>Price:</strong> ₹15,00,000</p>
+        <p class="status available">Status: Available</p>
+        <a class="btn" href="book.html?plot=101">Book / Enquiry</a>
+    </div>
+
+    <div class="card">
+        <h2>Plot No: 102</h2>
+        <p><strong>Size:</strong> 1650 sq.ft</p>
+        <p><strong>Facing:</strong> West</p>
+        <p><strong>Price:</strong> ₹17,50,000</p>
+        <p class="status sold">Status: Sold Out</p>
+        <a class="btn" style="background:gray;pointer-events:none;">Unavailable</a>
+    </div>
+
+    <div class="card">
+        <h2>Plot No: 103</h2>
+        <p><strong>Size:</strong> 1800 sq.ft</p>
+        <p><strong>Facing:</strong> North</p>
+        <p><strong>Price:</strong> ₹20,00,000</p>
+        <p class="status available">Status: Available</p>
+        <a class="btn" href="book.html?plot=103">Book / Enquiry</a>
+    </div>
+
+</div>
+
+</body>
+</html>

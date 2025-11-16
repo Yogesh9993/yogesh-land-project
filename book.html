@@ -1,7 +1,59 @@
-<form class="w-50 mx-auto mt-5">
-<input class="form-control m-2" placeholder="Full Name">
-<input class="form-control m-2" placeholder="Mobile No">
-<input class="form-control m-2" placeholder="Plot No">
-<input class="form-control m-2" placeholder="Advance Pay">
-<button class="btn btn-success w-100 m-2">Submit</button>
-</form>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Book / Enquiry - Green Valley Estates</title>
+<style>
+    body { font-family:Arial; background:#f0fff0; margin:0; }
+    header { background:#006400; color:white; padding:15px; text-align:center; font-size:22px; font-weight:bold; }
+    nav { background:white; padding:10px; text-align:center; box-shadow:0 2px 6px rgba(0,0,0,0.1); }
+    nav a { margin:0 10px; font-weight:bold; color:#006400; text-decoration:none; }
+    .form-container { background:white; margin:20px; padding:20px; border-radius:8px; box-shadow:0 3px 10px rgba(0,0,0,0.1); }
+    input, select, textarea { width:100%; padding:10px; margin:10px 0; border-radius:6px; border:1px solid #ccc; }
+    button { width:100%; background:#008000; color:white; padding:12px; border:none; font-size:18px; border-radius:6px; }
+</style>
+<script>
+    window.onload = function(){
+        const urlParams = new URLSearchParams(window.location.search);
+        document.getElementById("plot_no").value = urlParams.get("plot") || "";
+    }
+</script>
+</head>
+<body>
+
+<header>Booking / Enquiry Form</header>
+
+<nav>
+    <a href="index.html">Home</a>
+    <a href="plots.html">Plots</a>
+    <a href="gallery.html">Gallery</a>
+</nav>
+
+<div class="form-container">
+    <label>Plot Number</label>
+    <input id="plot_no" type="text" readonly>
+    
+    <label>Full Name</label>
+    <input type="text" placeholder="Enter your name">
+
+    <label>Mobile Number</label>
+    <input type="text" placeholder="Enter your phone number">
+
+    <label>Message</label>
+    <textarea placeholder="Ex: I am interested in this plot"></textarea>
+
+    <a href="https://wa.me/918456939993" target="_blank">
+        <button>Submit via WhatsApp</button>
+    </a>
+</div>
+
+<script>
+    // Check if user is logged in
+    if(sessionStorage.getItem("loggedIn") !== "true"){
+        alert("Please login first!");
+        window.location.href = "login.html";
+    }
+</script>
+</body>
+</html>

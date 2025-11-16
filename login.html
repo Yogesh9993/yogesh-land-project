@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Login - Green Valley Estates</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+    * { box-sizing: border-box; margin:0; padding:0; font-family: 'Roboto', sans-serif; }
+    body { background: linear-gradient(135deg, #e0ffe0, #f0fff0); display:flex; justify-content:center; align-items:center; height:100vh; }
+    .login-card { background:white; padding:40px; border-radius:12px; box-shadow:0 8px 20px rgba(0,0,0,0.2); width:320px; text-align:center; position:relative; }
+    h2 { color:#006400; margin-bottom:20px; }
+    input[type="text"], input[type="password"] { width:100%; padding:12px 15px; margin:10px 0; border-radius:8px; border:1px solid #ccc; font-size:16px; }
+    button { width:100%; padding:12px; background:#008000; color:white; border:none; border-radius:8px; font-size:16px; cursor:pointer; margin-top:10px; transition:0.3s; }
+    button:hover { background:#006400; }
+    .show-pass { position:absolute; top:140px; right:25px; cursor:pointer; color:#008000; font-weight:bold; }
+    .error { color:red; font-size:14px; margin-top:5px; height:18px; transition:0.3s; }
+    label.remember { display:flex; align-items:center; font-size:14px; margin-top:10px; cursor:pointer; }
+    label.remember input { margin-right:8px; }
+</style>
+</head>
+<body>
+
+<div class="login-card">
+    <h2>Admin Login</h2>
+    <input type="text" id="username" placeholder="Username">
+    <div style="position:relative;">
+        <input type="password" id="password" placeholder="Password">
+        <span class="show-pass" onclick="togglePassword()">Show</span>
+    </div>
+    <label class="remember">
+        <input type="checkbox" id="rememberMe"> Remember Me
+    </label>
+    <div class="error" id="error"></div>
+    <button onclick="login()">Login</button>
+</div>
+
+<script>
+    // Toggle password visibility
+    function togglePassword() {
+        const pass = document.getElementById("password");
+        const toggle = document.querySelector(".show-pass");
+        if(pass.type === "password"){
+            pass.type = "text";
+            toggle.textContent = "Hide";
+        } else {
+            pass.type = "password";
+            toggle.textContent = "Show";
+        }
+    }
+
+    // Login function
+    function login() {
+        const username = document.getElementById("username").value.trim();
+        const password = document.getElementById("password").value.trim();
+        const remember = document.getElementById("rememberMe").checked;
+        const errorDiv = document.getElementById("error");
+
+        // Set your admin credentials
+        const adminUser = "admin";
+        const adminPass = "12345";
+
+        if(username === adminUser && password === adminPass){
+            // Store login state
+            if(remember){
+                localStorage.setItem("loggedIn", "true"); // persists even after closing browser
+            } else {
+                sessionStorage.setItem("loggedIn", "true"); // clears when browser closes
+            }
+            window.location.href = "plots.html"; // redirect to protected page
+        } else {
+            errorDiv.textContent = "Invalid username or password";
+            // Shake animation
+            document.querySelector(".login-card").style.animation = "shake 0.3s";
+            setTimeout(() => {
+                document.querySelector(".login-card").style.animation = "";
+            }, 300);
+        }
+    }
+
+    // Optional: check if already logged in and redirect automatically
+    window.onload = function() {
+        if(sessionStorage.getItem("loggedIn") === "true" || localStorage.getItem("loggedIn") === "true"){
+            window.location.href = "plots.html";
+        }
+    }
+</script>
+
+<style>
+@keyframes shake {
+    0% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    50% { transform: translateX(5px); }
+    75% { transform: translateX(-5px); }
+    100% { transform: translateX(0); }
+}
+</style>
+
+</body>
+</html>
